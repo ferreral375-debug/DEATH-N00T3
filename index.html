@@ -3,294 +3,275 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DEATH NOTE | INTERPOL CLASSIFIED SYSTEM</title>
+    <title>DEATH NOTE | THE ULTIMATE ENCYCLOPEDIA</title>
     <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=UnifrakturMaguntia&family=Oswald:wght@300;700&display=swap" rel="stylesheet">
     <style>
         :root {
             --accent: #00d4ff;
             --bg: #050505;
             --text: #ffffff;
-            --card: rgba(20, 20, 20, 0.8);
-            --death-font: 'UnifrakturMaguntia', cursive;
+            --notebook: #111111;
         }
 
         .kira-mode {
             --accent: #ff0000;
-            --bg: #0a0000;
-            --text: #ff0000;
+            --bg: #0d0000;
         }
-
-        * { cursor: crosshair; box-sizing: border-box; }
 
         body {
             background-color: var(--bg);
             color: var(--text);
             font-family: 'Special Elite', cursive;
             margin: 0;
-            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
-            overflow-x: hidden;
+            transition: 0.8s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
-        /* Animación de Entrada */
-        #loader {
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: black;
-            z-index: 9999;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            color: var(--accent);
-        }
-
-        .glitch {
-            font-size: 3rem;
-            font-weight: bold;
-            text-transform: uppercase;
-            position: relative;
-            text-shadow: 0.05em 0 0 rgba(255, 0, 0, 0.75), -0.025em -0.05em 0 rgba(0, 255, 0, 0.75), 0.025em 0.05em 0 rgba(0, 0, 255, 0.75);
-            animation: glitch 500ms infinite;
-        }
-
-        @keyframes glitch {
-            0% { text-shadow: 0.05em 0 0 rgba(255, 0, 0, 0.75), -0.05em -0.025em 0 rgba(0, 255, 0, 0.75); }
-            14% { text-shadow: 0.05em 0 0 rgba(255, 0, 0, 0.75), -0.05em -0.025em 0 rgba(0, 255, 0, 0.75); }
-            15% { text-shadow: -0.05em -0.025em 0 rgba(255, 0, 0, 0.75), 0.025em 0.025em 0 rgba(0, 255, 0, 0.75); }
-            100% { text-shadow: -0.025em 0 0 rgba(255, 0, 0, 0.75), -0.025em -0.025em 0 rgba(0, 255, 0, 0.75); }
-        }
-
-        /* Navigation */
+        /* --- NAVEGACIÓN SUPERIOR --- */
         nav {
             position: fixed;
-            left: 0; top: 0; height: 100vh; width: 70px;
+            top: 0; width: 100%;
             background: rgba(0,0,0,0.95);
-            border-right: 2px solid var(--accent);
+            border-bottom: 2px solid var(--accent);
             display: flex;
-            flex-direction: column;
             justify-content: center;
-            z-index: 100;
-            transition: 0.4s;
+            z-index: 1000;
+            padding: 5px;
         }
-        
-        nav:hover { width: 180px; }
 
         nav button {
             background: transparent;
             border: none;
             color: white;
-            padding: 20px;
-            text-align: left;
+            padding: 15px 25px;
             font-family: 'Oswald', sans-serif;
             cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            width: 100%;
+            letter-spacing: 2px;
             transition: 0.3s;
         }
 
-        nav button:hover { background: var(--accent); color: black; }
+        nav button:hover { color: var(--accent); text-shadow: 0 0 10px var(--accent); }
 
-        main { margin-left: 70px; padding: 40px; min-height: 100vh; }
+        main { padding: 100px 20px; max-width: 1400px; margin: auto; }
 
-        .view { display: none; animation: slideIn 0.5s ease-out; }
+        .view { display: none; animation: blurIn 0.5s ease; }
         .view.active { display: block; }
 
-        @keyframes slideIn {
-            from { opacity: 0; transform: scale(0.9); filter: blur(10px); }
-            to { opacity: 1; transform: scale(1); filter: blur(0); }
-        }
+        @keyframes blurIn { from { filter: blur(20px); opacity: 0; } to { filter: blur(0); opacity: 1; } }
 
-        /* Personajes Pro */
+        /* --- SECCIÓN PERSONAJES --- */
         .char-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 40px;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
         }
 
-        .card {
-            background: var(--card);
+        .char-card {
+            background: var(--notebook);
             border: 1px solid #333;
-            position: relative;
+            border-radius: 4px;
             overflow: hidden;
-            transition: 0.5s;
+            transition: 0.4s;
         }
 
-        .card:hover { border-color: var(--accent); box-shadow: 0 0 30px var(--accent); transform: scale(1.02); }
+        .char-card:hover { border-color: var(--accent); transform: translateY(-5px); }
 
-        .card img {
-            width: 100%;
-            height: 450px;
-            object-fit: cover;
-            filter: grayscale(100%);
-            transition: 0.6s;
+        .char-card img { width: 100%; height: 380px; object-fit: cover; border-bottom: 1px solid #333; }
+
+        .char-info { padding: 20px; }
+        .char-info h3 { font-family: 'Oswald', sans-serif; margin: 0; color: var(--accent); }
+        .char-info p { font-size: 0.85rem; line-height: 1.4; color: #aaa; }
+
+        /* --- SECCIÓN REGLAS (SCROLL) --- */
+        .rules-container {
+            background: #fff;
+            color: #000;
+            padding: 50px;
+            max-width: 900px;
+            margin: auto;
+            border: 20px solid #111;
+            box-shadow: 0 0 50px rgba(0,0,0,0.5);
         }
 
-        .card:hover img { filter: grayscale(0%); transform: scale(1.1); }
+        .rules-list { height: 500px; overflow-y: scroll; padding-right: 20px; }
+        .rules-list h4 { border-bottom: 1px solid #ddd; padding-bottom: 5px; }
 
-        .info-box {
-            padding: 20px;
-            background: linear-gradient(transparent, black);
-            position: absolute;
-            bottom: 0; width: 100%;
-        }
-
-        .info-box h3 { font-family: var(--death-font); font-size: 2rem; margin: 0; }
-
-        /* Biblioteca */
-        .tomo-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        /* --- LIBRETA REALISTA --- */
+        .notebook-view {
+            display: flex;
+            justify-content: center;
             gap: 20px;
+            flex-wrap: wrap;
         }
 
-        .tomo-item {
-            perspective: 1000px;
+        .death-note-page {
+            width: 45%;
+            min-width: 320px;
+            background: #e8e8e8;
+            color: #111;
+            min-height: 600px;
+            padding: 40px;
+            box-shadow: inset 5px 0 30px rgba(0,0,0,0.1);
+            background-image: radial-gradient(#d1d1d1 1px, transparent 1px);
+            background-size: 20px 20px;
         }
 
-        .tomo-item img {
-            width: 100%;
-            transition: 0.6s;
-            box-shadow: 10px 10px 20px rgba(0,0,0,0.5);
-        }
-
-        .tomo-item:hover img { transform: rotateY(-25deg); }
-
-        /* Botón Justicia */
-        .justice-btn {
+        .justice-toggle {
             position: fixed;
-            top: 20px; right: 20px;
-            padding: 10px 20px;
-            background: black;
-            border: 2px solid var(--accent);
-            color: var(--accent);
-            font-weight: bold;
-            z-index: 1000;
+            bottom: 30px; right: 30px;
+            width: 80px; height: 80px;
+            border-radius: 50%;
+            background: var(--accent);
+            border: none;
+            font-family: 'UnifrakturMaguntia';
+            font-size: 2rem;
+            cursor: pointer;
+            box-shadow: 0 0 20px var(--accent);
+            z-index: 2000;
         }
+
     </style>
 </head>
-<body onclick="initAudio()">
-
-    <div id="loader">
-        <div class="glitch">ACCEDIENDO...</div>
-        <p>IDENTIFICANDO SUJETO: FERRERAL375</p>
-    </div>
-
-    <audio id="sfx-write" src="https://www.myinstants.com/media/sounds/death-note-writing.mp3"></audio>
-    <audio id="voice-kira" src="https://www.myinstants.com/media/sounds/kira-laugh.mp3"></audio>
-    <audio id="voice-l" src="https://www.myinstants.com/media/sounds/l-theme.mp3"></audio>
-
-    <button class="justice-btn" onclick="toggleMode()">SYSTEM OVERRIDE</button>
+<body onclick="startAudio()">
 
     <nav>
-        <button onclick="changeTab('home')">🏠 INICIO</button>
-        <button onclick="changeTab('files')">📂 ARCHIVOS</button>
-        <button onclick="changeTab('manga')">📖 MANGAS</button>
-        <button onclick="changeTab('rules')">📓 REGLAS</button>
+        <button onclick="changeView('home')">INICIO</button>
+        <button onclick="changeView('personajes')">PERSONAJES</button>
+        <button onclick="changeView('reglas')">REGLAS COMPLETAS</button>
+        <button onclick="changeView('manga-data')">DATOS MANGA</button>
     </nav>
+
+    <button class="justice-toggle" onclick="toggleMode()">DN</button>
 
     <main>
         <section id="home" class="view active">
-            <h1 style="font-family: var(--death-font); font-size: 6rem; text-align: center;">Death Note</h1>
-            <div style="border: 1px solid var(--accent); padding: 30px; background: rgba(255,255,255,0.02);">
-                <h2>ESTADO DE LA INVESTIGACIÓN</h2>
-                <p>El servidor ha sido oficializado por <strong>Ferreral375-Debug</strong>. Todos los datos sobre el cuaderno y sus poseedores han sido cargados.</p>
-                <p>Mueve el puntero sobre los sujetos para revelar su identidad real.</p>
+            <h1 style="font-family: 'UnifrakturMaguntia'; font-size: 7rem; text-align: center; margin: 0;">Death Note</h1>
+            <p style="text-align: center; font-family: 'Oswald'; letter-spacing: 10px;">EXPEDIENTE MAESTRO v4.0</p>
+            <div style="text-align: center; margin-top: 50px;">
+                <p>Bienvenido al servidor central de investigación.</p>
+                <p>Has accedido a la base de datos recopilada por <strong>Ferreral375-Debug</strong>.</p>
             </div>
         </section>
 
-        <section id="files" class="view">
-            <h2 style="font-family: var(--death-font); font-size: 3rem;">Sujetos Clasificados</h2>
+        <section id="personajes" class="view">
+            <h2 style="font-family: 'Oswald'; border-left: 5px solid var(--accent); padding-left: 15px;">SUJETOS DE INTERÉS</h2>
             <div class="char-grid">
-                <div class="card">
-                    <img src="https://www.nautiljon.com/images/perso/00/10/yagami_light_1.jpg" alt="Light">
-                    <div class="info-box"><h3>Light Yagami</h3><p>Kira</p></div>
+                <div class="char-card">
+                    <img src="https://static.wikia.nocookie.net/deathnote/images/5/54/Light_Yagami_Anime.png" alt="Light">
+                    <div class="char-info">
+                        <h3>LIGHT YAGAMI (KIRA)</h3>
+                        <p><strong>Rol:</strong> Protagonista / Antagonista. Estudiante prodigio que busca limpiar el mundo del mal usando la Death Note.</p>
+                    </div>
                 </div>
-                <div class="card">
-                    <img src="https://www.nautiljon.com/images/perso/00/20/l_2.jpg" alt="L">
-                    <div class="info-box"><h3>L Lawliet</h3><p>Detective</p></div>
+                <div class="char-card">
+                    <img src="https://static.wikia.nocookie.net/deathnote/images/8/8d/L_Anime.png" alt="L">
+                    <div class="char-info">
+                        <h3>L LAWLIET</h3>
+                        <p><strong>Rol:</strong> Detective principal. Posee una inteligencia sobrehumana y métodos poco ortodoxos para capturar a Kira.</p>
+                    </div>
                 </div>
-                <div class="card">
-                    <img src="https://www.nautiljon.com/images/perso/00/75/near_57.jpg" alt="Near">
-                    <div class="info-box"><h3>Near (N)</h3><p>Sucesores</p></div>
+                <div class="char-card">
+                    <img src="https://static.wikia.nocookie.net/deathnote/images/4/4c/Ryuk_Anime.png" alt="Ryuk">
+                    <div class="char-info">
+                        <h3>RYUK</h3>
+                        <p><strong>Rol:</strong> Shinigami. Dejó caer la libreta por puro aburrimiento. Su único interés es la diversión y las manzanas.</p>
+                    </div>
                 </div>
-                <div class="card">
-                    <img src="https://www.nautiljon.com/images/perso/00/85/mello_58.jpg" alt="Mello">
-                    <div class="info-box"><h3>Mello (M)</h3><p>Sucesores</p></div>
+                <div class="char-card">
+                    <img src="https://static.wikia.nocookie.net/deathnote/images/c/c5/Near_Anime.png" alt="Near">
+                    <div class="char-info">
+                        <h3>NEAR (NATE RIVER)</h3>
+                        <p><strong>Rol:</strong> Sucesor oficial de L. Líder de la SPK. Mantiene una calma absoluta y analiza todo como un rompecabezas.</p>
+                    </div>
+                </div>
+                <div class="char-card">
+                    <img src="https://static.wikia.nocookie.net/deathnote/images/2/27/Mello_Anime.png" alt="Mello">
+                    <div class="char-info">
+                        <h3>MELLO (MIHAEL KEEHL)</h3>
+                        <p><strong>Rol:</strong> Sucesor de L. Movido por la emoción y el deseo de superar a Near, se une a la mafia para atrapar a Kira.</p>
+                    </div>
+                </div>
+                <div class="char-card">
+                    <img src="https://static.wikia.nocookie.net/deathnote/images/9/93/Amane_Misa_Anime.png" alt="Misa">
+                    <div class="char-info">
+                        <h3>MISA AMANE</h3>
+                        <p><strong>Rol:</strong> Segundo Kira. Idol famosa devota a Light. Posee los Ojos de Shinigami, sacrificando la mitad de su vida.</p>
+                    </div>
+                </div>
+                <div class="char-card">
+                    <img src="https://static.wikia.nocookie.net/deathnote/images/7/77/Rem_Anime.png" alt="Rem">
+                    <div class="char-info">
+                        <h3>REM</h3>
+                        <p><strong>Rol:</strong> Shinigami de Misa. A diferencia de Ryuk, siente un profundo afecto por Misa y está dispuesta a morir por ella.</p>
+                    </div>
+                </div>
+                <div class="char-card">
+                    <img src="https://static.wikia.nocookie.net/deathnote/images/a/a2/Teru_Mikami_Anime.png" alt="Mikami">
+                    <div class="char-info">
+                        <h3>TERU MIKAMI</h3>
+                        <p><strong>Rol:</strong> Fiscal y seguidor de Kira. Actúa como el ejecutor cuando Light está bajo vigilancia constante.</p>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <section id="manga" class="view">
-            <h2 style="font-family: var(--death-font); font-size: 3rem;">Archivo de Tomos (1-13)</h2>
-            <div class="tomo-grid" id="manga-list">
+        <section id="reglas" class="view">
+            <div class="rules-container">
+                <h2 style="font-family: 'UnifrakturMaguntia'; text-align: center; font-size: 3rem;">How to use it</h2>
+                <div class="rules-list">
+                    <h4>REGLAS BÁSICAS</h4>
+                    <p>1. El humano cuyo nombre sea escrito en este cuaderno morirá.</p>
+                    <p>2. No surtirá efecto si el escritor no tiene el rostro de la persona en mente. Por lo tanto, personas con el mismo nombre no se verán afectadas.</p>
+                    <p>3. Si la causa de la muerte se escribe en los 40 segundos siguientes al nombre, ocurrirá.</p>
+                    <p>4. Si no se especifica la causa, la persona morirá de un ataque al corazón.</p>
+                    
+                    <h4>REGLAS DE TIEMPO</h4>
+                    <p>5. Tras escribir la causa, se dan 6 minutos y 40 segundos para describir los detalles de la muerte.</p>
+                    <p>6. Este cuaderno pasará a ser propiedad del mundo humano una vez que toque el suelo del mismo.</p>
+                    
+                    <h4>REGLAS DE SHINIGAMI</h4>
+                    <p>7. El propietario del cuaderno puede ver y escuchar al Shinigami original del mismo.</p>
+                    <p>8. Un humano que use este cuaderno no podrá ir ni al Cielo ni al Infierno por toda la eternidad.</p>
+                    <p>9. El trato de los Ojos: El humano puede obtener la capacidad de ver el nombre y tiempo de vida de otros a cambio de la mitad de su vida restante.</p>
+                    
+                    <h4>REGLAS DE POSESIÓN</h4>
+                    <p>10. Si el propietario pierde el cuaderno o se lo roban, perderá la propiedad a menos que lo recupere en 490 días.</p>
+                    <p>11. Al perder la propiedad, se perderán todos los recuerdos relacionados con la Death Note.</p>
                 </div>
+            </div>
         </section>
 
-        <section id="rules" class="view">
-            <div style="background: #fff; color: #000; padding: 60px; max-width: 700px; margin: auto; box-shadow: 0 0 50px var(--accent);">
-                <h2 style="font-family: var(--death-font); text-align: center; border-bottom: 2px solid #000;">How to use it</h2>
-                <p>1. El humano cuyo nombre sea escrito en este cuaderno morirá.</p>
-                <p>2. Este cuaderno no surtirá efecto a menos que el escritor tenga el rostro de la persona en su mente.</p>
-                <p>3. Si la causa de la muerte se escribe en los 40 segundos siguientes al nombre, ocurrirá.</p>
+        <section id="manga-data" class="view">
+            <h2 style="font-family: 'Oswald';">FICHA TÉCNICA DEL MANGA</h2>
+            <div style="background: rgba(255,255,255,0.05); padding: 30px; border: 1px dashed var(--accent);">
+                <p><strong>Escritor:</strong> Tsugumi Ohba</p>
+                <p><strong>Ilustrador:</strong> Takeshi Obata</p>
+                <p><strong>Editorial:</strong> Shueisha (Weekly Shonen Jump)</p>
+                <p><strong>Publicación:</strong> Diciembre 2003 – Mayo 2006</p>
+                <p><strong>Capítulos:</strong> 108 capítulos recopilados en 12 tomos (+ Tomo 13 Guía).</p>
+                <p><strong>Sinopsis:</strong> Una batalla intelectual épica entre el estudiante más brillante de Japón y el detective más enigmático del mundo, centrada en dilemas morales sobre la justicia y el poder absoluto.</p>
             </div>
         </section>
     </main>
 
+    <audio id="write-sfx" src="https://www.myinstants.com/media/sounds/death-note-writing.mp3"></audio>
+    <audio id="main-theme" src="https://www.soundboard.com/handler/DownLoadTrack.ashx?cliptitle=Death+Note+L+Theme&filename=mt/MTk3MDI4NDQxOTcwMjkw_9y9_2b9L9hC3Y.mp3" loop></audio>
+
     <script>
-        // Inicializar Audio por interacción
-        let audioInit = false;
-        function initAudio() {
-            if(!audioInit) {
-                document.getElementById('voice-l').volume = 0.2;
-                document.getElementById('voice-l').play();
-                audioInit = true;
-            }
-        }
-
-        // Loader
-        window.addEventListener('load', () => {
-            setTimeout(() => {
-                document.getElementById('loader').style.opacity = '0';
-                setTimeout(() => document.getElementById('loader').style.display = 'none', 500);
-            }, 2000);
-            renderMangas();
-        });
-
-        // Tabs
-        function changeTab(id) {
-            document.getElementById('sfx-write').play();
+        function changeView(id) {
+            document.getElementById('write-sfx').play();
             document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
             document.getElementById(id).classList.add('active');
+            window.scrollTo(0,0);
         }
 
-        // Render Mangas con nuevas fotos estables
-        function renderMangas() {
-            const container = document.getElementById('manga-list');
-            const imgs = [
-                "910398lV9DL", "919XvB6T+HL", "91nU2A0N01L", "91G6F8h-P0L", 
-                "91pI-E-A-hL", "9167HlO6WpL", "91yLhG0n2DL", "91r89Yj6j1L", 
-                "91-l0y48m7L", "91D2XnK93rL", "91vU68v67PL", "91fIqU8-56L", "91I6SntYvUL"
-            ];
-            imgs.forEach((img, i) => {
-                container.innerHTML += `
-                    <div class="tomo-item">
-                        <img src="https://m.media-amazon.com/images/I/${img}.jpg" alt="Tomo ${i+1}">
-                        <p>Tomo ${i+1}</p>
-                    </div>
-                `;
-            });
-        }
-
-        // Toggle Modo Kira
         function toggleMode() {
             document.body.classList.toggle('kira-mode');
-            if(document.body.classList.contains('kira-mode')) {
-                document.getElementById('voice-kira').play();
-            } else {
-                document.getElementById('voice-l').play();
-            }
+        }
+
+        function startAudio() {
+            const music = document.getElementById('main-theme');
+            music.volume = 0.2;
+            music.play().catch(e => console.log("Interacción requerida"));
         }
     </script>
 </body>
